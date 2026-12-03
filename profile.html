@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    文件名：profile.html
+    功能：个人中心（用户信息、我的订单、收藏、账号设置）
+    姓名：卢阳    学号：24001010221
+    时间：2026-12-03
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 淘宝商城</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/luyang.css">
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+  <link rel="stylesheet" href="/fonts/fruit/fruit.css">
+</head>
+<body>
+  <header class="ly-header">
+    <div class="ly-topbar">
+      <div class="ly-container ly-topbar__inner">
+        <div class="ly-topbar__left">
+          <span class="ly-topbar__welcome" data-auth="guest">亲，请登录
+            <a href="/login.html">登录</a>
+            <a href="/register.html" class="ly-topbar__reg">免费注册</a>
+          </span>
+          <span class="ly-topbar__welcome" data-auth="user" hidden>你好，<a href="/profile.html" data-user-name>卢阳</a>
+            <a href="#" data-logout>退出</a>
+          </span>
+          <span class="ly-topbar__divider">|</span>
+          <a href="/about.html">网页无障碍</a>
+        </div>
+        <nav class="ly-topbar__right">
+          <a href="/profile.html">我的淘宝</a>
+          <a href="/cart.html" class="ly-topbar__cart"><i class="iconfont icon-gouwuche"></i>购物车 <b data-cart-count>0</b></a>
+          <a href="/profile.html#favorites">收藏夹</a>
+          <a href="/about.html">联系客服</a>
+          <a href="/admin/login.html">商家中心</a>
+          <a href="/about.html">网站导航</a>
+        </nav>
+      </div>
+    </div>
+    <div class="ly-container ly-header__main">
+      <a class="ly-logo" href="/index.html" aria-label="淘宝商城首页">
+        <span class="ly-logo__mark">淘</span>
+        <span class="ly-logo__text">淘宝<small>Taobao.com</small></span>
+      </a>
+      <form class="ly-search" action="/search.html" method="get" data-search-form>
+        <div class="ly-search__cat">宝贝 <i class="ly-caret"></i></div>
+        <input class="ly-search__input" type="search" name="q" placeholder="搜索宝贝、品牌、店铺" autocomplete="off" aria-label="搜索商品">
+        <button class="ly-search__btn" type="submit"><i class="iconfont icon-kefu"></i>搜索</button>
+      </form>
+      <div class="ly-header__promo">
+        <div class="ly-qr">
+          <span class="ly-qr__code"></span>
+          <p>手机淘宝<br>扫一扫</p>
+        </div>
+      </div>
+    </div>
+    <nav class="ly-nav">
+      <div class="ly-container ly-nav__inner">
+        <a class="ly-nav__all" href="/list.html"><i class="ly-burger"></i>全部商品分类</a>
+        <div class="ly-nav__links">
+          <a href="/index.html">首页</a>
+          <a href="/list.html?categoryId=1">手机数码</a>
+          <a href="/list.html?categoryId=2">电脑办公</a>
+          <a href="/list.html?categoryId=3">家用电器</a>
+          <a href="/list.html?categoryId=4">服饰鞋包</a>
+          <a href="/list.html?categoryId=5">美妆个护</a>
+          <a href="/list.html?categoryId=6">食品生鲜</a>
+          <a href="/list.html?categoryId=7">家居生活</a>
+          <a href="/list.html?categoryId=8">运动户外</a>
+          <a href="/ai.html" class="ly-nav__ai"><i class="iconfont icon-huaban3"></i>AI 导购</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="ly-main">
+    <div class="ly-container">
+      <nav class="ly-breadcrumb" aria-label="面包屑">
+        <a href="/index.html">首页</a><span>/</span><span>个人中心</span>
+      </nav>
+
+      <div class="ly-profile-layout">
+        <aside class="ly-profile-side">
+          <div class="ly-profile-side__user">
+            <img class="ly-profile-side__avatar" id="ly-profile-avatar" src="/images/avatar/avatar-1.jpg" alt="用户头像" data-user-avatar>
+            <p class="ly-profile-side__name" id="ly-profile-name">加载中...</p>
+            <p class="ly-profile-side__id" id="ly-profile-username">@--</p>
+          </div>
+          <nav class="ly-profile-menu" id="ly-profile-menu">
+            <a href="#overview" class="is-active" data-panel="overview"><i class="iconfont icon-wode"></i>我的主页</a>
+            <a href="#orders" data-panel="orders"><i class="iconfont icon-gouwuche"></i>我的订单</a>
+            <a href="#favorites" data-panel="favorites"><i class="iconfont icon-huaban3"></i>我的收藏</a>
+            <a href="#settings" data-panel="settings"><i class="iconfont icon-kefu"></i>账号设置</a>
+            <a href="#" data-logout><i class="iconfont icon-wode"></i>退出登录</a>
+          </nav>
+        </aside>
+
+        <section class="ly-profile-main">
+          <div class="ly-profile-banner">
+            <div>
+              <h2>你好，<span id="ly-banner-name">淘友</span> 👋</h2>
+              <p>欢迎回到淘宝，今天也要开心购物呀。AI 导购已为你准备好专属推荐。</p>
+            </div>
+            <div style="display:flex;gap:10px">
+              <a class="ly-btn ly-btn--primary" href="/ai.html">问问 AI 导购</a>
+              <a class="ly-btn ly-btn--ghost" href="/list.html">去逛逛</a>
+            </div>
+          </div>
+
+          <div class="ly-profile-stats">
+            <div class="ly-stat-card"><p class="ly-stat-card__label">我的订单</p><p class="ly-stat-card__value" id="ly-stat-orders">0 <small>笔</small></p></div>
+            <div class="ly-stat-card"><p class="ly-stat-card__label">我的评价</p><p class="ly-stat-card__value" id="ly-stat-comments">0 <small>条</small></p></div>
+            <div class="ly-stat-card"><p class="ly-stat-card__label">我的收藏</p><p class="ly-stat-card__value" id="ly-stat-favs">0 <small>件</small></p></div>
+            <div class="ly-stat-card"><p class="ly-stat-card__label">会员成长值</p><p class="ly-stat-card__value" id="ly-stat-points">860 <small>分</small></p></div>
+          </div>
+
+          <div class="ly-profile-panel" data-panel-block="overview">
+            <div class="ly-profile-panel__head">
+              <h3>最近订单</h3>
+              <a href="#orders" data-jump="orders" style="color:#ff4400;font-size:12px">全部订单 ›</a>
+            </div>
+            <div id="ly-recent-orders"></div>
+          </div>
+
+          <div class="ly-profile-panel" data-panel-block="orders" hidden>
+            <div class="ly-profile-panel__head">
+              <h3>我的订单</h3>
+              <span style="color:#999;font-size:12px" id="ly-order-summary">共 0 笔</span>
+            </div>
+            <div class="ly-profile-tabs" id="ly-order-tabs">
+              <button type="button" class="is-active" data-status="">全部</button>
+              <button type="button" data-status="待付款">待付款</button>
+              <button type="button" data-status="待发货">待发货</button>
+              <button type="button" data-status="待收货">待收货</button>
+              <button type="button" data-status="已完成">已完成</button>
+            </div>
+            <div id="ly-order-list"></div>
+          </div>
+
+          <div class="ly-profile-panel" data-panel-block="favorites" hidden>
+            <div class="ly-profile-panel__head">
+              <h3>我的收藏</h3>
+              <button type="button" id="ly-clear-favs" style="color:#bbb;font-size:12px">清空收藏</button>
+            </div>
+            <div class="ly-fav-grid" id="ly-fav-grid"></div>
+          </div>
+
+          <div class="ly-profile-panel" data-panel-block="settings" hidden>
+            <div class="ly-profile-panel__head">
+              <h3>账号设置</h3>
+              <span style="color:#999;font-size:12px">修改后立即生效</span>
+            </div>
+            <form id="ly-settings-form" class="ly-admin-form" style="max-width:520px" novalidate>
+              <div class="ly-field">
+                <label class="ly-field__label" for="ly-set-nickname"><span>昵称</span></label>
+                <input class="ly-input" id="ly-set-nickname" name="nickname" type="text" placeholder="请输入昵称">
+                <p class="ly-field__error" data-error="nickname"></p>
+              </div>
+              <div class="ly-field">
+                <label class="ly-field__label" for="ly-set-phone"><span>手机号</span></label>
+                <input class="ly-input" id="ly-set-phone" name="phone" type="tel" maxlength="11" placeholder="请输入 11 位手机号">
+                <p class="ly-field__error" data-error="phone"></p>
+              </div>
+              <div class="ly-field">
+                <label class="ly-field__label" for="ly-set-email"><span>邮箱</span></label>
+                <input class="ly-input" id="ly-set-email" name="email" type="email" placeholder="请输入邮箱">
+                <p class="ly-field__error" data-error="email"></p>
+              </div>
+              <button class="ly-btn ly-btn--primary" type="submit" id="ly-save-settings">保存修改</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ly-footer">
+    <div class="ly-footer__services">
+      <div class="ly-container ly-footer__services-inner">
+        <div class="ly-footer__service"><i class="iconfont icon-gouwuche"></i><div><h4>正品保障</h4><p>品牌直供 假一赔十</p></div></div>
+        <div class="ly-footer__service"><i class="iconfont icon-kefu"></i><div><h4>极速物流</h4><p>现货直发 送货入户</p></div></div>
+        <div class="ly-footer__service"><i class="iconfont icon-wode"></i><div><h4>七天无理由</h4><p>退换无忧 售后保障</p></div></div>
+        <div class="ly-footer__service"><i class="iconfont icon-huaban3"></i><div><h4>贴心客服</h4><p>7×12 小时在线服务</p></div></div>
+      </div>
+    </div>
+    <div class="ly-container ly-footer__main">
+      <div class="ly-footer__brand">
+        <a class="ly-logo" href="/index.html"><span class="ly-logo__mark">淘</span><span class="ly-logo__text">淘宝<small>Taobao.com</small></span></a>
+        <p>淘宝商城课程演示站点，以“淘你喜欢”为理念，提供数码、家电、服饰、家居等品质好物与 AI 导购体验。</p>
+      </div>
+      <div class="ly-footer__links">
+        <div class="ly-footer__col"><h4>购物指南</h4><a href="/about.html">购物流程</a><a href="/about.html">会员介绍</a><a href="/about.html">常见问题</a><a href="/about.html">联系客服</a></div>
+        <div class="ly-footer__col"><h4>配送方式</h4><a href="/about.html">上门自提</a><a href="/about.html">配送范围</a><a href="/about.html">配送费用</a><a href="/about.html">物流查询</a></div>
+        <div class="ly-footer__col"><h4>支付方式</h4><a href="/about.html">在线支付</a><a href="/about.html">分期付款</a><a href="/about.html">发票说明</a><a href="/about.html">安全保障</a></div>
+        <div class="ly-footer__col"><h4>关于我们</h4><a href="/about.html">关于淘宝</a><a href="/about.html">加入我们</a><a href="/about.html">隐私政策</a><a href="/admin/login.html">商家后台</a></div>
+      </div>
+    </div>
+    <div class="ly-footer__bottom">© 2026 淘宝商城 · 高级网页设计 I 三级项目演示站点<span>|</span>姓名：卢阳 学号：24001010221<span>|</span>本站为课程作业，非淘宝官方站点</div>
+  </footer>
+
+  <aside class="ly-floatnav" aria-label="快捷导航">
+    <a href="/cart.html"><i class="iconfont icon-gouwuche"></i><span>购物车</span></a>
+    <a href="/ai.html"><i class="iconfont icon-huaban3"></i><span>AI客服</span></a>
+    <a href="/profile.html"><i class="iconfont icon-wode"></i><span>我的</span></a>
+    <a href="/about.html"><i class="iconfont icon-kefu"></i><span>帮助</span></a>
+  </aside>
+  <button class="ly-backtop" type="button" data-backtop aria-label="返回顶部">↑</button>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

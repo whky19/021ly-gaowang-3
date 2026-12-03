@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    文件名：register.html
+    功能：注册页（用户名唯一性、正则校验、图形验证码、bcrypt 加密）
+    姓名：卢阳    学号：24001010221
+    时间：2026-12-03
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - 淘宝商城</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/luyang.css">
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+</head>
+<body>
+  <div class="ly-auth-page">
+    <header class="ly-auth-top">
+      <a class="ly-logo" href="/index.html">
+        <span class="ly-logo__mark">淘</span>
+        <span class="ly-logo__text">淘宝<small>Taobao.com</small></span>
+      </a>
+      <p class="ly-auth-top__link">已有账号？<a href="/login.html">直接登录</a> · <a href="/index.html">返回首页</a></p>
+    </header>
+
+    <main class="ly-auth-card">
+      <section class="ly-auth-brand ly-auth-brand--register">
+        <div class="ly-auth-brand__logo"><i>淘</i>淘宝商城</div>
+        <img class="ly-auth-brand__product" src="/images/banner/auth-sofa.png" alt="意式布艺沙发">
+        <h2>加入淘宝<br>把喜欢装进购物车</h2>
+        <p>注册即享新人礼包：100 元优惠券、专属客服与 AI 导购体验，品质好物一站购齐。</p>
+        <div class="ly-auth-brand__points">
+          <span>新人专享优惠券</span>
+          <span>购物车多端同步</span>
+          <span>会员成长与专属权益</span>
+        </div>
+      </section>
+
+      <section class="ly-auth-form">
+        <div class="ly-auth-form__head">
+          <h1>创建账号</h1>
+          <p>只需 1 分钟，开启你的淘宝之旅</p>
+        </div>
+
+        <form class="ly-auth-form__body" id="ly-register-form" novalidate>
+          <div class="ly-form-row">
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-reg-username"><span><em>*</em>用户名</span></label>
+              <input class="ly-input" id="ly-reg-username" name="username" type="text" placeholder="4—16 位字母/数字/下划线" autocomplete="username">
+              <p class="ly-field__error" data-error="username"></p>
+            </div>
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-reg-nickname"><span>昵称</span></label>
+              <input class="ly-input" id="ly-reg-nickname" name="nickname" type="text" placeholder="选填，默认为用户名">
+              <p class="ly-field__error" data-error="nickname"></p>
+            </div>
+          </div>
+
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-reg-phone"><span><em>*</em>手机号</span><span class="ly-field__hint">用于接收订单通知</span></label>
+            <input class="ly-input" id="ly-reg-phone" name="phone" type="tel" placeholder="请输入 11 位手机号" maxlength="11">
+            <p class="ly-field__error" data-error="phone"></p>
+          </div>
+
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-reg-email"><span>邮箱</span><span class="ly-field__hint">选填</span></label>
+            <input class="ly-input" id="ly-reg-email" name="email" type="email" placeholder="用于接收电子发票">
+            <p class="ly-field__error" data-error="email"></p>
+          </div>
+
+          <div class="ly-form-row">
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-reg-password"><span><em>*</em>密码</span></label>
+              <input class="ly-input" id="ly-reg-password" name="password" type="password" placeholder="6—20 位字母+数字" autocomplete="new-password">
+              <p class="ly-field__error" data-error="password"></p>
+            </div>
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-reg-confirm"><span><em>*</em>确认密码</span></label>
+              <input class="ly-input" id="ly-reg-confirm" name="confirm" type="password" placeholder="请再次输入密码" autocomplete="new-password">
+              <p class="ly-field__error" data-error="confirm"></p>
+            </div>
+          </div>
+
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-reg-captcha"><span><em>*</em>图形验证码</span><span class="ly-field__hint">点击图片刷新</span></label>
+            <div class="ly-auth-captcha">
+              <input class="ly-input" id="ly-reg-captcha" name="captcha" type="text" maxlength="4" placeholder="请输入验证码" autocomplete="off">
+              <canvas class="ly-auth-captcha__img" id="ly-reg-captcha-canvas" width="132" height="44" title="点击刷新验证码" aria-label="图形验证码"></canvas>
+            </div>
+            <p class="ly-field__error" data-error="captcha"></p>
+          </div>
+
+          <div class="ly-field" style="margin-bottom:14px">
+            <label class="ly-check"><input type="checkbox" id="ly-agree" checked>我已阅读并同意《淘宝服务协议》与《隐私政策》</label>
+            <p class="ly-field__error" data-error="agree"></p>
+          </div>
+
+          <button class="ly-btn ly-btn--primary ly-btn--block ly-auth-form__submit" type="submit" id="ly-register-submit">注 册</button>
+          <p class="ly-auth-form__foot">已有账号？<a href="/login.html">直接登录</a></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="ly-footer" style="margin-top:26px;background:transparent;border:0">
+      <div class="ly-footer__bottom">© 2026 淘宝商城 · 高级网页设计 I 三级项目演示站点<span>|</span>姓名：卢阳 学号：24001010221</div>
+    </footer>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
+
+
+

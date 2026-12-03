@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    文件名：login.html
+    功能：登录页（表单校验、图形验证码、token 保存）
+    姓名：卢阳    学号：24001010221
+    时间：2026-12-03
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 淘宝商城</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/luyang.css">
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+</head>
+<body>
+  <div class="ly-auth-page">
+    <header class="ly-auth-top">
+      <a class="ly-logo" href="/index.html">
+        <span class="ly-logo__mark">淘</span>
+        <span class="ly-logo__text">淘宝<small>Taobao.com</small></span>
+      </a>
+      <p class="ly-auth-top__link">还没有账号？<a href="/register.html">免费注册</a> · <a href="/index.html">返回首页</a></p>
+    </header>
+
+    <main class="ly-auth-card">
+      <section class="ly-auth-brand">
+        <div class="ly-auth-brand__logo"><i>淘</i>淘宝商城</div>
+        <img class="ly-auth-brand__product" src="/images/banner/auth-phone.png" alt="iPhone 13 Pro">
+        <h2>淘你喜欢<br>好物也在等你</h2>
+        <p>登录后可同步购物车、收藏夹与订单，还能体验 AI 智能导购，让挑选更简单。</p>
+        <div class="ly-auth-brand__points">
+          <span>正品保障，假一赔十</span>
+          <span>七天无理由退换</span>
+          <span>AI 导购按预算推荐</span>
+        </div>
+      </section>
+
+      <section class="ly-auth-form">
+        <div class="ly-auth-form__head">
+          <h1>欢迎回来</h1>
+          <p>使用淘宝账号登录，开启今日好物之旅</p>
+        </div>
+
+        <form class="ly-auth-form__body" id="ly-login-form" novalidate>
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-username"><span><em>*</em>用户名</span><span class="ly-field__hint">4—16 位字母、数字或下划线</span></label>
+            <input class="ly-input" id="ly-username" name="username" type="text" placeholder="请输入用户名" autocomplete="username">
+            <p class="ly-field__error" data-error="username"></p>
+          </div>
+
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-password"><span><em>*</em>密码</span><span class="ly-field__hint">6—20 位，含字母与数字</span></label>
+            <input class="ly-input" id="ly-password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password">
+            <p class="ly-field__error" data-error="password"></p>
+          </div>
+
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-captcha"><span><em>*</em>图形验证码</span><span class="ly-field__hint">看不清？点击图片刷新</span></label>
+            <div class="ly-auth-captcha">
+              <input class="ly-input" id="ly-captcha" name="captcha" type="text" maxlength="4" placeholder="请输入验证码" autocomplete="off">
+              <canvas class="ly-auth-captcha__img" id="ly-captcha-canvas" width="132" height="44" title="点击刷新验证码" aria-label="图形验证码"></canvas>
+            </div>
+            <p class="ly-field__error" data-error="captcha"></p>
+          </div>
+
+          <div class="ly-auth-form__row">
+            <label class="ly-check"><input type="checkbox" id="ly-remember" checked>记住用户名</label>
+            <a href="/about.html">忘记密码？</a>
+          </div>
+
+          <button class="ly-btn ly-btn--primary ly-btn--block ly-auth-form__submit" type="submit" id="ly-login-submit">登 录</button>
+
+          <p class="ly-auth-form__foot">还没有账号？<a href="/register.html">立即注册</a></p>
+          <p class="ly-auth-form__tip">演示账号：luyang / ly123456（普通用户）；admin / admin123（管理员，后台入口 <a href="/admin/login.html">商家中心</a>）</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="ly-footer" style="margin-top:26px;background:transparent;border:0">
+      <div class="ly-footer__bottom">© 2026 淘宝商城 · 高级网页设计 I 三级项目演示站点<span>|</span>姓名：卢阳 学号：24001010221</div>
+    </footer>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
+
+
+
