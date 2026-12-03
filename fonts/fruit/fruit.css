@@ -1,0 +1,44 @@
+/*
+ * 文件名：fruit.css
+ * 功能：本地 iconfont 字体图标（水果 / 植物系列，第二套字体）
+ * 姓名：卢阳    学号：24001010221
+ * 时间：2026-12-03
+ */
+@font-face {
+  font-family: "iconfont2";
+  src: url("iconfont.woff2") format("woff2"),
+       url("iconfont.woff") format("woff"),
+       url("iconfont.ttf") format("truetype");
+}
+
+.iconfont2 {
+  font-family: "iconfont2" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-pingguo::before {
+  content: "\e91f";
+}
+
+.icon-niuyouguo::before {
+  content: "\e922";
+}
+
+.icon-mangguo::before {
+  content: "\e92b";
+}
+
+.icon-a-047_qingxiji::before {
+  content: "\e6cf";
+}
+
+.icon-a-047_shajun::before {
+  content: "\e6d0";
+}
+
+.icon-a-047_zhiwu::before {
+  content: "\e6d1";
+}
