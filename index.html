@@ -1,0 +1,397 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    文件名：index.html
+    功能：淘宝 PC 端首页（轮播、分类、推荐、AI 导购入口）
+    姓名：卢阳    学号：24001010221
+    时间：2026-12-03
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="淘宝商城 PC 端三级项目演示站点：手机数码、电脑办公、家用电器、服饰鞋包等好物推荐。">
+  <title>淘宝商城 - 淘你喜欢，品质好物一站购齐</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/luyang.css">
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+  <link rel="stylesheet" href="/fonts/fruit/fruit.css">
+</head>
+<body>
+  <!-- ==================== 页头 ==================== -->
+  <header class="ly-header">
+    <div class="ly-topbar">
+      <div class="ly-container ly-topbar__inner">
+        <div class="ly-topbar__left">
+          <span class="ly-topbar__welcome" data-auth="guest">亲，请登录
+            <a href="/login.html">登录</a>
+            <a href="/register.html" class="ly-topbar__reg">免费注册</a>
+          </span>
+          <span class="ly-topbar__welcome" data-auth="user" hidden>你好，<a href="/profile.html" data-user-name>卢阳</a>
+            <a href="#" data-logout>退出</a>
+          </span>
+          <span class="ly-topbar__divider">|</span>
+          <a href="/about.html">网页无障碍</a>
+        </div>
+        <nav class="ly-topbar__right">
+          <a href="/profile.html">我的淘宝</a>
+          <a href="/cart.html" class="ly-topbar__cart"><i class="iconfont icon-gouwuche"></i>购物车 <b data-cart-count>0</b></a>
+          <a href="/profile.html#favorites">收藏夹</a>
+          <a href="/about.html">联系客服</a>
+          <a href="/admin/login.html">商家中心</a>
+          <a href="/about.html">网站导航</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="ly-container ly-header__main">
+      <a class="ly-logo" href="/index.html" aria-label="淘宝商城首页">
+        <span class="ly-logo__mark">淘</span>
+        <span class="ly-logo__text">淘宝<small>Taobao.com</small></span>
+      </a>
+      <form class="ly-search" action="/search.html" method="get" data-search-form>
+        <div class="ly-search__cat">宝贝 <i class="ly-caret"></i></div>
+        <input class="ly-search__input" type="search" name="q" placeholder="搜索宝贝、品牌、店铺" autocomplete="off" aria-label="搜索商品">
+        <button class="ly-search__btn" type="submit"><i class="iconfont icon-kefu"></i>搜索</button>
+      </form>
+      <div class="ly-header__promo">
+        <div class="ly-qr">
+          <span class="ly-qr__code"></span>
+          <p>手机淘宝<br>扫一扫</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="ly-nav">
+      <div class="ly-container ly-nav__inner">
+        <a class="ly-nav__all" href="/list.html"><i class="ly-burger"></i>全部商品分类</a>
+        <div class="ly-nav__links">
+          <a href="/index.html" class="is-active">首页</a>
+          <a href="/list.html?categoryId=1">手机数码</a>
+          <a href="/list.html?categoryId=2">电脑办公</a>
+          <a href="/list.html?categoryId=3">家用电器</a>
+          <a href="/list.html?categoryId=4">服饰鞋包</a>
+          <a href="/list.html?categoryId=5">美妆个护</a>
+          <a href="/list.html?categoryId=6">食品生鲜</a>
+          <a href="/list.html?categoryId=7">家居生活</a>
+          <a href="/list.html?categoryId=8">运动户外</a>
+          <a href="/ai.html" class="ly-nav__ai"><i class="iconfont icon-huaban3"></i>AI 导购</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="ly-main ly-home">
+    <div class="ly-container">
+      <!-- ==================== 首屏 ==================== -->
+      <section class="ly-hero">
+        <aside class="ly-cats">
+          <h2 class="ly-cats__title">商品分类 <span>8 大频道</span></h2>
+          <ul class="ly-cats__list">
+            <li><a class="ly-cats__item" href="/list.html?categoryId=1"><span class="ly-cats__badge">手</span>手机数码<i class="ly-cats__arrow">›</i></a></li>
+            <li><a class="ly-cats__item" href="/list.html?categoryId=2"><span class="ly-cats__badge">电</span>电脑办公<i class="ly-cats__arrow">›</i></a></li>
+            <li><a class="ly-cats__item" href="/list.html?categoryId=3"><span class="ly-cats__badge">家</span>家用电器<i class="ly-cats__arrow">›</i></a></li>
+            <li><a class="ly-cats__item" href="/list.html?categoryId=4"><span class="ly-cats__badge">服</span>服饰鞋包<i class="ly-cats__arrow">›</i></a></li>
+            <li><a class="ly-cats__item" href="/list.html?categoryId=5"><span class="ly-cats__badge">美</span>美妆个护<i class="ly-cats__arrow">›</i></a></li>
+            <li><a class="ly-cats__item" href="/list.html?categoryId=6"><span class="ly-cats__badge">食</span>食品生鲜<i class="ly-cats__arrow">›</i></a></li>
+            <li><a class="ly-cats__item" href="/list.html?categoryId=7"><span class="ly-cats__badge">居</span>家居生活<i class="ly-cats__arrow">›</i></a></li>
+            <li><a class="ly-cats__item" href="/list.html?categoryId=8"><span class="ly-cats__badge">动</span>运动户外<i class="ly-cats__arrow">›</i></a></li>
+          </ul>
+        </aside>
+
+        <div class="ly-carousel" data-carousel>
+          <canvas class="ly-hero__canvas" data-particles aria-hidden="true"></canvas>
+          <div class="ly-carousel__track" data-carousel-track>
+            <article class="ly-slide" style="background-image:url('/images/banner/hero-1.jpg')">
+              <div class="ly-slide__content">
+                <span class="ly-slide__eyebrow">数码焕新季 · 官方立减</span>
+                <h2 class="ly-slide__title">旗舰数码<small>直降 800 元</small></h2>
+                <p class="ly-slide__desc">A15 芯片、超视网膜屏、Pro 级三摄，换新正当时。正品保障，全国联保。</p>
+                <p class="ly-slide__price">到手价<b>¥5,999</b> 起</p>
+                <div class="ly-slide__actions">
+                  <a class="ly-btn ly-btn--light" href="/list.html?categoryId=1">立即抢购</a>
+                  <a class="ly-btn ly-btn--ghost" href="/detail.html?id=1" style="color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12)">查看详情</a>
+                </div>
+              </div>
+            </article>
+            <article class="ly-slide" style="background-image:url('/images/banner/hero-2.jpg')">
+              <div class="ly-slide__content">
+                <span class="ly-slide__eyebrow">理想生活 · 家居焕新</span>
+                <h2 class="ly-slide__title">品质家居<small>满 3000 减 400</small></h2>
+                <p class="ly-slide__desc">意式极简沙发、原木台灯、实木床头柜，让家的每个角落都舒适有质感。</p>
+                <p class="ly-slide__price">爆款直降<b>¥3,999</b></p>
+                <div class="ly-slide__actions">
+                  <a class="ly-btn ly-btn--light" href="/list.html?categoryId=7">去逛逛</a>
+                  <a class="ly-btn ly-btn--ghost" href="/detail.html?id=23" style="color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12)">沙发专场</a>
+                </div>
+              </div>
+            </article>
+            <article class="ly-slide" style="background-image:url('/images/banner/hero-3.jpg')">
+              <div class="ly-slide__content">
+                <span class="ly-slide__eyebrow">运动潮流 · 装备上新</span>
+                <h2 class="ly-slide__title">夏日运动<small>装备低至 5 折</small></h2>
+                <p class="ly-slide__desc">Air Jordan 经典红黑、专业碳素网球拍、标准 7 号篮球，点燃你的运动热情。</p>
+                <p class="ly-slide__price">限量补货<b>¥899</b></p>
+                <div class="ly-slide__actions">
+                  <a class="ly-btn ly-btn--light" href="/list.html?categoryId=8">立即开抢</a>
+                  <a class="ly-btn ly-btn--ghost" href="/detail.html?id=15" style="color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.12)">球鞋专区</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <button class="ly-carousel__arrow ly-carousel__arrow--prev" type="button" data-carousel-prev aria-label="上一张">‹</button>
+          <button class="ly-carousel__arrow ly-carousel__arrow--next" type="button" data-carousel-next aria-label="下一张">›</button>
+          <div class="ly-carousel__dots" data-carousel-dots>
+            <button class="ly-carousel__dot is-active" type="button" aria-label="第 1 张"></button>
+            <button class="ly-carousel__dot" type="button" aria-label="第 2 张"></button>
+            <button class="ly-carousel__dot" type="button" aria-label="第 3 张"></button>
+          </div>
+        </div>
+
+        <aside class="ly-hero__side">
+          <div class="ly-user-card">
+            <div data-auth="guest">
+              <div class="ly-user-card__head">
+                <span class="ly-user-card__avatar"><i class="iconfont icon-wode"></i></span>
+                <div>
+                  <p class="ly-user-card__name">Hi，欢迎来到淘宝</p>
+                  <p class="ly-user-card__desc">登录后可同步购物车与收藏</p>
+                </div>
+              </div>
+              <div class="ly-user-card__actions">
+                <a class="ly-btn ly-btn--light" href="/login.html">登录</a>
+                <a class="ly-btn ly-btn--ghost" href="/register.html">注册</a>
+              </div>
+            </div>
+            <div data-auth="user" hidden>
+              <div class="ly-user-card__head">
+                <span class="ly-user-card__avatar"><img src="/images/avatar/avatar-1.jpg" alt="用户头像" data-user-avatar></span>
+                <div>
+                  <p class="ly-user-card__name" data-user-name>卢阳</p>
+                  <p class="ly-user-card__desc">会员等级：淘气值 860</p>
+                </div>
+              </div>
+              <div class="ly-user-card__actions">
+                <a class="ly-btn ly-btn--light" href="/profile.html">个人中心</a>
+                <a class="ly-btn ly-btn--ghost" href="/cart.html">我的购物车</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ly-notice">
+            <div class="ly-notice__head">淘宝公告 <a href="/about.html">更多 ›</a></div>
+            <ul class="ly-notice__list">
+              <li>双 12 预售开启，定金膨胀最高 5 倍</li>
+              <li>AI 商品导购上线，说出需求即可推荐</li>
+              <li>家电以旧换新，最高补贴 15%</li>
+              <li>新人注册领 100 元优惠券礼包</li>
+            </ul>
+          </div>
+
+          <div class="ly-mini-promo">
+            <h4>AI 智能导购</h4>
+            <p>说出预算与需求，帮你挑好物</p>
+            <a class="ly-btn" href="/ai.html">立即体验</a>
+            <span class="ly-mini-promo__ring"></span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ==================== 快捷入口 ==================== -->
+      <section class="ly-quick" aria-label="快捷入口">
+        <a class="ly-quick__item" href="/list.html?categoryId=6">
+          <span class="ly-quick__icon ly-quick__icon--green"><i class="iconfont2 icon-pingguo"></i></span>
+          食品生鲜
+          <span class="ly-quick__badge">直降</span>
+        </a>
+        <a class="ly-quick__item" href="/list.html?categoryId=1">
+          <span class="ly-quick__icon"><i class="iconfont icon-huaban3"></i></span>
+          手机数码
+        </a>
+        <a class="ly-quick__item" href="/list.html?categoryId=3">
+          <span class="ly-quick__icon ly-quick__icon--blue"><i class="iconfont icon-gouwuche"></i></span>
+          家用电器
+        </a>
+        <a class="ly-quick__item" href="/list.html?categoryId=5">
+          <span class="ly-quick__icon ly-quick__icon--purple"><i class="iconfont icon-wode"></i></span>
+          美妆个护
+        </a>
+        <a class="ly-quick__item" href="/list.html?categoryId=7">
+          <span class="ly-quick__icon ly-quick__icon--gold"><i class="iconfont2 icon-a-047_zhiwu"></i></span>
+          家居生活
+        </a>
+        <a class="ly-quick__item" href="/list.html?categoryId=2">
+          <span class="ly-quick__icon ly-quick__icon--blue"><i class="iconfont icon-kefu"></i></span>
+          电脑办公
+        </a>
+        <a class="ly-quick__item" href="/list.html?categoryId=4">
+          <span class="ly-quick__icon"><i class="iconfont2 icon-mangguo"></i></span>
+          服饰鞋包
+        </a>
+        <a class="ly-quick__item" href="/ai.html">
+          <span class="ly-quick__icon ly-quick__icon--purple"><i class="iconfont icon-huaban3"></i></span>
+          AI 导购
+          <span class="ly-quick__badge">NEW</span>
+        </a>
+      </section>
+
+      <!-- ==================== 品质生活馆 ==================== -->
+      <section class="ly-section">
+        <div class="ly-section__head">
+          <div>
+            <h2 class="ly-section__title">品质生活馆 <span class="ly-section__sub">大牌好物 · 每日精选</span></h2>
+          </div>
+          <a class="ly-section__more" href="/list.html">查看全部 ›</a>
+        </div>
+        <div class="ly-floor">
+          <aside class="ly-floor__aside">
+            <h3>生活值得<small>BETTER LIFE</small></h3>
+            <p>从一部称手的手机，到一盏温暖的台灯，把日常过成喜欢的样子。</p>
+            <a class="ly-btn ly-btn--light" href="/list.html?sort=sales">精选好物 ›</a>
+            <span class="ly-floor__num">01</span>
+          </aside>
+          <div class="ly-floor__grid" id="ly-floor-grid">
+            <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+            <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+            <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+            <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 猜你喜欢 ==================== -->
+      <section class="ly-section">
+        <div class="ly-section__head">
+          <div>
+            <h2 class="ly-section__title">猜你喜欢 <span class="ly-section__sub">根据你的浏览与热度推荐</span></h2>
+          </div>
+          <div class="ly-list-toolbar__sorts" data-home-tabs>
+            <button type="button" class="is-active" data-category="0">为你推荐</button>
+            <button type="button" data-category="1">手机数码</button>
+            <button type="button" data-category="2">电脑办公</button>
+            <button type="button" data-category="7">家居生活</button>
+            <button type="button" data-category="5">美妆个护</button>
+          </div>
+        </div>
+        <div class="ly-goods-grid" id="ly-recommend-grid">
+          <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+          <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+          <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+          <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+          <div class="ly-skeleton"><span class="ly-skeleton__img"></span><span class="ly-skeleton__line"></span><span class="ly-skeleton__line ly-skeleton__line--short"></span></div>
+        </div>
+      </section>
+
+      <!-- ==================== 场景推荐 ==================== -->
+      <section class="ly-section">
+        <div class="ly-section__head">
+          <h2 class="ly-section__title">场景好物 <span class="ly-section__sub">一键进入专属会场</span></h2>
+          <a class="ly-section__more" href="/about.html">了解淘宝 ›</a>
+        </div>
+        <div class="ly-value-grid">
+          <a class="ly-value-card" href="/list.html?categoryId=2" style="padding:0;overflow:hidden">
+            <img src="/images/banner/hero-1.jpg" alt="数码办公会场" style="width:100%;height:150px;object-fit:cover">
+            <div style="padding:18px 22px">
+              <h3>高效办公</h3>
+              <p>轻薄本、平板与生产力配件，让灵感随时开工。</p>
+            </div>
+          </a>
+          <a class="ly-value-card" href="/list.html?categoryId=7" style="padding:0;overflow:hidden">
+            <img src="/images/banner/hero-2.jpg" alt="家居生活会场" style="width:100%;height:150px;object-fit:cover">
+            <div style="padding:18px 22px">
+              <h3>理想的家</h3>
+              <p>沙发、灯具与实木家具，把松弛感搬回家。</p>
+            </div>
+          </a>
+          <a class="ly-value-card" href="/list.html?categoryId=8" style="padding:0;overflow:hidden">
+            <img src="/images/banner/hero-3.jpg" alt="运动户外会场" style="width:100%;height:150px;object-fit:cover">
+            <div style="padding:18px 22px">
+              <h3>运动出街</h3>
+              <p>球鞋、球拍与户外装备，为每一次出发蓄力。</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 页脚 ==================== -->
+  <footer class="ly-footer">
+    <div class="ly-footer__services">
+      <div class="ly-container ly-footer__services-inner">
+        <div class="ly-footer__service">
+          <i class="iconfont icon-gouwuche"></i>
+          <div><h4>正品保障</h4><p>品牌直供 假一赔十</p></div>
+        </div>
+        <div class="ly-footer__service">
+          <i class="iconfont icon-kefu"></i>
+          <div><h4>极速物流</h4><p>现货直发 送货入户</p></div>
+        </div>
+        <div class="ly-footer__service">
+          <i class="iconfont icon-wode"></i>
+          <div><h4>七天无理由</h4><p>退换无忧 售后保障</p></div>
+        </div>
+        <div class="ly-footer__service">
+          <i class="iconfont icon-huaban3"></i>
+          <div><h4>贴心客服</h4><p>7×12 小时在线服务</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="ly-container ly-footer__main">
+      <div class="ly-footer__brand">
+        <a class="ly-logo" href="/index.html">
+          <span class="ly-logo__mark">淘</span>
+          <span class="ly-logo__text">淘宝<small>Taobao.com</small></span>
+        </a>
+        <p>淘宝商城课程演示站点，以“淘你喜欢”为理念，提供数码、家电、服饰、家居等品质好物与 AI 导购体验。</p>
+      </div>
+      <div class="ly-footer__links">
+        <div class="ly-footer__col">
+          <h4>购物指南</h4>
+          <a href="/about.html">购物流程</a>
+          <a href="/about.html">会员介绍</a>
+          <a href="/about.html">常见问题</a>
+          <a href="/about.html">联系客服</a>
+        </div>
+        <div class="ly-footer__col">
+          <h4>配送方式</h4>
+          <a href="/about.html">上门自提</a>
+          <a href="/about.html">配送范围</a>
+          <a href="/about.html">配送费用</a>
+          <a href="/about.html">物流查询</a>
+        </div>
+        <div class="ly-footer__col">
+          <h4>支付方式</h4>
+          <a href="/about.html">在线支付</a>
+          <a href="/about.html">分期付款</a>
+          <a href="/about.html">发票说明</a>
+          <a href="/about.html">安全保障</a>
+        </div>
+        <div class="ly-footer__col">
+          <h4>关于我们</h4>
+          <a href="/about.html">关于淘宝</a>
+          <a href="/about.html">加入我们</a>
+          <a href="/about.html">隐私政策</a>
+          <a href="/admin/login.html">商家后台</a>
+        </div>
+      </div>
+    </div>
+    <div class="ly-footer__bottom">
+      © 2026 淘宝商城 · 高级网页设计 I 三级项目演示站点
+      <span>|</span>姓名：卢阳 学号：24001010221
+      <span>|</span>本站为课程作业，非淘宝官方站点
+    </div>
+  </footer>
+
+  <aside class="ly-floatnav" aria-label="快捷导航">
+    <a href="/cart.html"><i class="iconfont icon-gouwuche"></i><span>购物车</span></a>
+    <a href="/ai.html"><i class="iconfont icon-huaban3"></i><span>AI客服</span></a>
+    <a href="/profile.html"><i class="iconfont icon-wode"></i><span>我的</span></a>
+    <a href="/about.html"><i class="iconfont icon-kefu"></i><span>帮助</span></a>
+  </aside>
+  <button class="ly-backtop" type="button" data-backtop aria-label="返回顶部">↑</button>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>
+
