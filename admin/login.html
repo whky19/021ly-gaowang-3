@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    文件名：admin/login.html
+    功能：商家后台登录 / 管理员注册（JWT + 图形验证码 + 邀请码）
+    姓名：卢阳    学号：24001010221
+    时间：2026-12-03
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商家后台登录 - 淘宝商城</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/luyang.css">
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+</head>
+<body class="ly-admin-body" style="min-width:1000px">
+  <main class="ly-admin-login">
+    <div class="ly-admin-login__card">
+      <section class="ly-admin-login__brand">
+        <div class="ly-auth-brand__logo"><i style="background:#ff5a1f;color:#fff">淘</i>淘宝商家后台</div>
+        <h2>让每一件好物<br>都被更多人看见</h2>
+        <p>在这里管理商品、分类与用户，查看看板数据，处理订单状态。所有管理接口均需管理员 Token。</p>
+        <ul>
+          <li>仪表盘：分类商品数 / 近 7 天新增</li>
+          <li>商品管理：增删改查 + 搜索 + 分页</li>
+          <li>分类 / 用户 / 订单统一管理</li>
+          <li>JWT 鉴权 + 401 统一拦截</li>
+        </ul>
+        <p style="margin-top:40px;font-size:11px;color:rgba(255,255,255,.35)">高级网页设计 I · 三级项目 · 卢阳 24001010221</p>
+      </section>
+
+      <section class="ly-admin-login__form">
+        <h1 id="ly-admin-title">商家登录</h1>
+        <p>使用管理员账号登录后台</p>
+
+        <div class="ly-admin-login__tabs" id="ly-admin-tabs">
+          <button type="button" class="is-active" data-mode="login">登录</button>
+          <button type="button" data-mode="register">注册管理员</button>
+        </div>
+
+        <form id="ly-admin-login-form" novalidate>
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-admin-username"><span><em>*</em>管理员账号</span></label>
+            <input class="ly-input" id="ly-admin-username" name="username" type="text" placeholder="请输入管理员用户名" autocomplete="username">
+            <p class="ly-field__error" data-error="username"></p>
+          </div>
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-admin-password"><span><em>*</em>密码</span></label>
+            <input class="ly-input" id="ly-admin-password" name="password" type="password" placeholder="请输入密码" autocomplete="current-password">
+            <p class="ly-field__error" data-error="password"></p>
+          </div>
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-admin-captcha"><span><em>*</em>图形验证码</span></label>
+            <div class="ly-auth-captcha">
+              <input class="ly-input" id="ly-admin-captcha" name="captcha" type="text" maxlength="4" placeholder="请输入验证码" autocomplete="off">
+              <canvas class="ly-auth-captcha__img" id="ly-admin-captcha-canvas" width="132" height="44" title="点击刷新"></canvas>
+            </div>
+            <p class="ly-field__error" data-error="captcha"></p>
+          </div>
+          <button class="ly-btn ly-btn--primary ly-btn--block ly-btn--lg" type="submit" id="ly-admin-submit" style="margin-top:4px">登 录</button>
+          <p class="ly-admin-login__tip">演示账号：admin / admin123。登录后可在仪表盘查看统计，在商品管理中新增商品验证图表联动。</p>
+          <p style="margin-top:16px;font-size:12px;color:#98a0ad;text-align:center"><a href="/index.html" style="color:#ff4400">← 返回淘宝前台</a></p>
+        </form>
+
+        <form id="ly-admin-register-form" hidden novalidate>
+          <div class="ly-form-row">
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-admin-reg-username"><span><em>*</em>用户名</span></label>
+              <input class="ly-input" id="ly-admin-reg-username" name="username" type="text" placeholder="4—16 位字母/数字">
+              <p class="ly-field__error" data-error="username"></p>
+            </div>
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-admin-reg-nickname"><span>昵称</span></label>
+              <input class="ly-input" id="ly-admin-reg-nickname" name="nickname" type="text" placeholder="选填">
+              <p class="ly-field__error" data-error="nickname"></p>
+            </div>
+          </div>
+          <div class="ly-form-row">
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-admin-reg-password"><span><em>*</em>密码</span></label>
+              <input class="ly-input" id="ly-admin-reg-password" name="password" type="password" placeholder="6—20 位字母+数字">
+              <p class="ly-field__error" data-error="password"></p>
+            </div>
+            <div class="ly-field">
+              <label class="ly-field__label" for="ly-admin-reg-confirm"><span><em>*</em>确认密码</span></label>
+              <input class="ly-input" id="ly-admin-reg-confirm" name="confirm" type="password" placeholder="再次输入密码">
+              <p class="ly-field__error" data-error="confirm"></p>
+            </div>
+          </div>
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-admin-invite"><span><em>*</em>管理员邀请码</span><span class="ly-field__hint">默认 LY2026</span></label>
+            <input class="ly-input" id="ly-admin-invite" name="inviteCode" type="text" placeholder="请输入管理员邀请码">
+            <p class="ly-field__error" data-error="inviteCode"></p>
+          </div>
+          <div class="ly-field">
+            <label class="ly-field__label" for="ly-admin-reg-captcha"><span><em>*</em>图形验证码</span></label>
+            <div class="ly-auth-captcha">
+              <input class="ly-input" id="ly-admin-reg-captcha" name="captcha" type="text" maxlength="4" placeholder="请输入验证码" autocomplete="off">
+              <canvas class="ly-auth-captcha__img" id="ly-admin-reg-captcha-canvas" width="132" height="44" title="点击刷新"></canvas>
+            </div>
+            <p class="ly-field__error" data-error="captcha"></p>
+          </div>
+          <button class="ly-btn ly-btn--primary ly-btn--block ly-btn--lg" type="submit" id="ly-admin-register-submit">注册并登录</button>
+          <p class="ly-admin-login__tip">管理员注册需要邀请码（.env 中 ADMIN_INVITE_CODE，默认 LY2026），注册成功后请使用新账号登录。</p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>

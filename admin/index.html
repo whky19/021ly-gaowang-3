@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    文件名：admin/index.html
+    功能：后台仪表盘（统计卡片 + ECharts 图表 + 最近订单）
+    姓名：卢阳    学号：24001010221
+    时间：2026-12-03
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 - 淘宝商家后台</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/luyang.css">
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+</head>
+<body class="ly-admin-body">
+  <div class="ly-admin-layout">
+    <aside class="ly-admin-side">
+      <div class="ly-admin-side__brand">
+        <i>淘</i>
+        <div>淘宝商家后台<small>LY ADMIN CONSOLE</small></div>
+      </div>
+      <nav class="ly-admin-menu">
+        <p class="ly-admin-menu__label">概览</p>
+        <a href="/admin/index.html" data-menu="index.html"><span>▦</span>仪表盘</a>
+        <p class="ly-admin-menu__label">商品运营</p>
+        <a href="/admin/goods.html" data-menu="goods.html"><span>▤</span>商品管理</a>
+        <a href="/admin/category.html" data-menu="category.html"><span>▥</span>分类管理</a>
+        <p class="ly-admin-menu__label">用户与交易</p>
+        <a href="/admin/user.html" data-menu="user.html"><span>◉</span>用户管理</a>
+        <a href="/admin/order.html" data-menu="order.html"><span>▧</span>订单管理</a>
+        <p class="ly-admin-menu__label">其他</p>
+        <a href="/index.html"><span>↗</span>返回前台</a>
+      </nav>
+      <div class="ly-admin-side__foot">
+        高级网页设计 I · 三级项目<br>卢阳 · 24001010221
+      </div>
+    </aside>
+
+    <div class="ly-admin-main">
+      <header class="ly-admin-topbar">
+        <div class="ly-admin-topbar__crumb">商家中心 / <b>仪表盘</b></div>
+        <div class="ly-admin-topbar__user">
+          <img src="/images/avatar/avatar-1.jpg" alt="管理员头像" data-admin-avatar>
+          <span data-admin-name>管理员</span>
+          <a href="#" data-logout>退出登录</a>
+        </div>
+      </header>
+
+      <main class="ly-admin-content">
+        <div class="ly-admin-pagehead">
+          <div>
+            <h1>仪表盘</h1>
+            <p>实时掌握商品、用户与订单概览，图表数据来自 /api/admin/stat/overview</p>
+          </div>
+          <a class="ly-btn ly-btn--primary ly-btn--sm" href="/admin/goods.html">+ 新增商品</a>
+        </div>
+
+        <section class="ly-admin-cards">
+          <div class="ly-admin-card">
+            <p class="ly-admin-card__label">商品总数</p>
+            <p class="ly-admin-card__value" id="ly-stat-goods">-- <small>件</small></p>
+            <span class="ly-admin-card__icon"><i class="iconfont icon-gouwuche"></i></span>
+            <p class="ly-admin-card__foot">覆盖 8 个商品分类</p>
+          </div>
+          <div class="ly-admin-card">
+            <p class="ly-admin-card__label">注册用户</p>
+            <p class="ly-admin-card__value" id="ly-stat-users">-- <small>人</small></p>
+            <span class="ly-admin-card__icon ly-admin-card__icon--blue"><i class="iconfont icon-wode"></i></span>
+            <p class="ly-admin-card__foot">含管理员与普通用户</p>
+          </div>
+          <div class="ly-admin-card">
+            <p class="ly-admin-card__label">订单总数</p>
+            <p class="ly-admin-card__value" id="ly-stat-orders">-- <small>笔</small></p>
+            <span class="ly-admin-card__icon ly-admin-card__icon--green"><i class="iconfont icon-kefu"></i></span>
+            <p class="ly-admin-card__foot" id="ly-stat-order-foot">覆盖全部订单状态</p>
+          </div>
+          <div class="ly-admin-card">
+            <p class="ly-admin-card__label">成交金额（GMV）</p>
+            <p class="ly-admin-card__value" id="ly-stat-gmv">¥--</p>
+            <span class="ly-admin-card__icon ly-admin-card__icon--gold"><i class="iconfont icon-huaban3"></i></span>
+            <p class="ly-admin-card__foot">不含已取消订单</p>
+          </div>
+        </section>
+
+        <section class="ly-admin-grid">
+          <div class="ly-admin-panel">
+            <div class="ly-admin-panel__head">
+              <h2>各分类商品数量</h2>
+              <span>柱状图 · 实时接口</span>
+            </div>
+            <div class="ly-admin-chart" id="ly-chart-category"></div>
+          </div>
+          <div class="ly-admin-panel">
+            <div class="ly-admin-panel__head">
+              <h2>近 7 天新增商品</h2>
+              <span>折线图 · 实时接口</span>
+            </div>
+            <div class="ly-admin-chart" id="ly-chart-trend"></div>
+          </div>
+        </section>
+
+        <section class="ly-admin-grid" style="grid-template-columns:1.25fr .75fr">
+          <div class="ly-admin-panel">
+            <div class="ly-admin-panel__head">
+              <h2>最近订单</h2>
+              <a href="/admin/order.html" class="ly-admin-link">查看全部 ›</a>
+            </div>
+            <div class="ly-admin-table-wrap">
+              <table class="ly-admin-table">
+                <thead><tr><th>订单号</th><th>商品</th><th>用户</th><th>金额</th><th>状态</th><th>时间</th></tr></thead>
+                <tbody id="ly-recent-orders"><tr><td colspan="6" style="color:#aaa">加载中...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ly-admin-panel">
+            <div class="ly-admin-panel__head">
+              <h2>热销商品 TOP5</h2>
+              <span>按销量排序</span>
+            </div>
+            <div id="ly-top-goods" style="display:flex;flex-direction:column;gap:12px"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/lib/echarts.min.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+    文件名：admin/user.html
+    功能：后台用户管理（列表、搜索、分页、新增、编辑、禁用、删除）
+    姓名：卢阳    学号：24001010221
+    时间：2026-12-03
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 - 淘宝商家后台</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/luyang.css">
+  <link rel="stylesheet" href="/fonts/iconfont.css">
+</head>
+<body class="ly-admin-body">
+  <div class="ly-admin-layout">
+    <aside class="ly-admin-side">
+      <div class="ly-admin-side__brand"><i>淘</i><div>淘宝商家后台<small>LY ADMIN CONSOLE</small></div></div>
+      <nav class="ly-admin-menu">
+        <p class="ly-admin-menu__label">概览</p>
+        <a href="/admin/index.html" data-menu="index.html"><span>▦</span>仪表盘</a>
+        <p class="ly-admin-menu__label">商品运营</p>
+        <a href="/admin/goods.html" data-menu="goods.html"><span>▤</span>商品管理</a>
+        <a href="/admin/category.html" data-menu="category.html"><span>▥</span>分类管理</a>
+        <p class="ly-admin-menu__label">用户与交易</p>
+        <a href="/admin/user.html" data-menu="user.html"><span>◉</span>用户管理</a>
+        <a href="/admin/order.html" data-menu="order.html"><span>▧</span>订单管理</a>
+        <p class="ly-admin-menu__label">其他</p>
+        <a href="/index.html"><span>↗</span>返回前台</a>
+      </nav>
+      <div class="ly-admin-side__foot">高级网页设计 I · 三级项目<br>卢阳 · 24001010221</div>
+    </aside>
+
+    <div class="ly-admin-main">
+      <header class="ly-admin-topbar">
+        <div class="ly-admin-topbar__crumb">商家中心 / <b>用户管理</b></div>
+        <div class="ly-admin-topbar__user">
+          <img src="/images/avatar/avatar-1.jpg" alt="管理员头像" data-admin-avatar>
+          <span data-admin-name>管理员</span>
+          <a href="#" data-logout>退出登录</a>
+        </div>
+      </header>
+
+      <main class="ly-admin-content">
+        <div class="ly-admin-pagehead">
+          <div>
+            <h1>用户管理</h1>
+            <p>维护用户昵称、联系方式与角色状态；禁用后该账号将无法登录</p>
+          </div>
+          <button class="ly-btn ly-btn--primary ly-btn--sm" type="button" id="ly-add-user">+ 新增用户</button>
+        </div>
+
+        <section class="ly-admin-panel">
+          <div class="ly-admin-toolbar">
+            <div class="ly-admin-toolbar__left">
+              <label class="ly-admin-search">
+                <i class="iconfont icon-kefu"></i>
+                <input type="search" id="ly-user-kw" placeholder="搜索用户名 / 昵称 / 手机号">
+              </label>
+              <select class="ly-admin-select" id="ly-user-role">
+                <option value="">全部角色</option>
+                <option value="admin">管理员</option>
+                <option value="user">普通用户</option>
+              </select>
+            </div>
+            <div class="ly-admin-toolbar__right">
+              <span style="color:#98a0ad;font-size:11px">共 <b id="ly-user-total" style="color:#ff4400">0</b> 位用户</span>
+            </div>
+          </div>
+
+          <div class="ly-admin-table-wrap">
+            <table class="ly-admin-table">
+              <thead>
+                <tr><th>用户</th><th>手机号</th><th>邮箱</th><th>角色</th><th>状态</th><th>订单数</th><th>注册时间</th><th>操作</th></tr>
+              </thead>
+              <tbody id="ly-user-tbody">
+                <tr><td colspan="8" style="color:#aaa;text-align:center;padding:40px">加载中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ly-admin-pagination" id="ly-user-pagination"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="ly-modal" id="ly-user-modal">
+    <div class="ly-modal__dialog" style="width:560px">
+      <div class="ly-modal__head">
+        <h2 id="ly-user-modal-title">新增用户</h2>
+        <button class="ly-modal__close" type="button" data-modal-close>×</button>
+      </div>
+      <div class="ly-modal__body">
+        <form class="ly-admin-form" id="ly-user-form">
+          <input type="hidden" name="id">
+          <div class="ly-form-row">
+            <div class="ly-field">
+              <label class="ly-field__label"><span><em>*</em>用户名</span></label>
+              <input class="ly-input" name="username" type="text" placeholder="4—16 位字母/数字/下划线">
+            </div>
+            <div class="ly-field">
+              <label class="ly-field__label"><span>初始密码</span><span class="ly-field__hint">仅新增时</span></label>
+              <input class="ly-input" name="password" type="text" placeholder="默认 ly123456">
+            </div>
+          </div>
+          <div class="ly-form-row">
+            <div class="ly-field">
+              <label class="ly-field__label"><span>昵称</span></label>
+              <input class="ly-input" name="nickname" type="text" placeholder="请输入昵称">
+            </div>
+            <div class="ly-field">
+              <label class="ly-field__label"><span>手机号</span></label>
+              <input class="ly-input" name="phone" type="tel" maxlength="11" placeholder="11 位手机号">
+            </div>
+          </div>
+          <div class="ly-field">
+            <label class="ly-field__label"><span>邮箱</span></label>
+            <input class="ly-input" name="email" type="email" placeholder="请输入邮箱">
+          </div>
+          <div class="ly-form-row">
+            <div class="ly-field">
+              <label class="ly-field__label"><span>角色</span></label>
+              <select class="ly-select" name="role">
+                <option value="user">普通用户</option>
+                <option value="admin">管理员</option>
+              </select>
+            </div>
+            <div class="ly-field">
+              <label class="ly-field__label"><span>状态</span></label>
+              <select class="ly-select" name="status">
+                <option value="1">正常</option>
+                <option value="0">已禁用</option>
+              </select>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="ly-modal__foot">
+        <button class="ly-btn ly-btn--ghost" type="button" data-modal-close>取消</button>
+        <button class="ly-btn ly-btn--primary" type="button" id="ly-save-user">保存用户</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin-common.js"></script>
+  <script src="/js/admin-user.js"></script>
+</body>
+</html>
