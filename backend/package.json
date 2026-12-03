@@ -1,0 +1,21 @@
+﻿{
+  "name": "ly-taobao-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "淘宝 PC 端三级项目后端：Express + SQLite + JWT",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "init-db": "node init-db.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
+
