@@ -1,0 +1,11 @@
+node_modules/
+backend/node_modules/
+backend/taobao.db
+backend/taobao.db-wal
+backend/taobao.db-shm
+.env
+backend/.env
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
