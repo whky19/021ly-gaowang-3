@@ -1,4 +1,4 @@
-﻿/*
+/*
  * 文件名：detail.js
  * 功能：商品详情页：URL 传参加载、图集切换、选项卡、评价、相关推荐
  * 姓名：卢阳    学号：24001010221
@@ -238,6 +238,24 @@
       renderGallery(goods.images);
       renderSpecs();
       renderComments(data.comments, data.ratingAvg);
+
+      // 记录浏览足迹，供「我的淘宝」的“我的足迹”卡片展示
+      try {
+        const historyKey = 'ly_history';
+        const old = JSON.parse(localStorage.getItem(historyKey) || '[]');
+        const history = (Array.isArray(old) ? old : []).filter((item) => Number(item.id) !== Number(goods.id));
+        history.unshift({
+          id: goods.id,
+          title: goods.title,
+          price: goods.price,
+          cover: goods.cover,
+          sales: goods.sales,
+          category_name: goods.category_name,
+        });
+        localStorage.setItem(historyKey, JSON.stringify(history.slice(0, 8)));
+      } catch (err) {
+        // localStorage 不可用时忽略足迹记录，不影响详情页
+      }
       updateFavoriteButton();
       bindActions();
 

@@ -164,7 +164,7 @@ npm start
 | 角色 | 用户名 | 密码 | 说明 |
 | --- | --- | --- | --- |
 | 管理员 | `admin` | `admin123` | 可进入后台，管理商品 / 分类 / 用户 / 订单 |
-| 普通用户 | `luyang` | `ly123456` | 已有 5 笔订单、3 条评价，适合演示个人中心 |
+| 普通用户 | `luyang` | `ly123456` | 已有订单与评价，适合演示「我的淘宝」 |
 | 其他测试用户 | `xiaoyu` 等 | `ly123456` | 共 10 个普通用户 |
 
 管理员注册邀请码默认 `LY2026`（见 `backend/.env.example`）。
@@ -243,7 +243,7 @@ ly_user 1 ─── n ly_comment n ─── 1 ly_goods
 | 控制台报错 | Playwright 遍历 20 个页面 | 0 个 console error / pageerror |
 | 本地资源 | 全局检索 `http://` / `https://` | 运行资源无 CDN；仅 `common.js` 含本地 API 地址 |
 
-运行截图见 `images/screenshots/`（首页、列表、详情、登录、注册、购物车、个人中心、AI、关于、后台等 20 张）。
+运行截图见 `images/screenshots/`（首页、列表、详情、登录、注册、购物车、个人中心、AI、关于、后台等 23 张）。
 
 ## 十一、已知限制与说明
 
@@ -264,7 +264,7 @@ ly_user 1 ─── n ly_comment n ─── 1 ly_goods
 | 数据库文档 | 24001010221-luyang-database.md | 5 张表、字段、关系、测试数据、重建步骤 |
 | 数据库导出 | 24001010221-luyang.sql | 建表 + 测试数据，可直接重建 |
 | 项目报告 | 24001010221-luyang-report.docx / .pdf | 22 页，含页面截图、测试、评分自查 |
-| 运行截图 | images/screenshots/ | 20 张，含各页面与提示词截图 |
+| 运行截图 | images/screenshots/ | 23 张，含各页面、我的淘宝子面板与提示词截图 |
 | 参考截图 | images/reference/ | 3 张淘宝首页参考 |
 | 演示视频 | 待本人录制 | MP4，1—3 分钟，本人出镜或语音 |
 
@@ -283,6 +283,8 @@ ly_user 1 ─── n ly_comment n ─── 1 ly_goods
 - iconfont：<https://www.iconfont.cn>
 
 > 本站为《高级网页设计 I》课程作业演示站点，与淘宝官方无关。
+
+
 
 
 

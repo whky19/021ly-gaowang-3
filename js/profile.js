@@ -1,26 +1,36 @@
-/*
+﻿/*
  * 文件名：profile.js
- * 功能：个人中心：资料、订单、收藏、设置、模拟支付
+ * 功能：我的淘宝：订单概览、收藏 / 足迹 / 购物车卡片、常买常逛、猜你喜欢、设置
  * 姓名：卢阳    学号：24001010221
- * 时间：2026-12-03
+ * 时间：2026-12-07
  */
 (function () {
   'use strict';
 
   const FAV_KEY = 'ly_favorites';
+  const HISTORY_KEY = 'ly_history';
   const PHONE_RE = /^1[3-9]\d{9}$/;
   const EMAIL_RE = /^[\w.-]+@[\w-]+(\.[\w-]+)+$/;
+  const ORDER_STATUS = ['待付款', '待发货', '待收货', '已完成', '已取消'];
 
   let orders = [];
   let currentStatus = '';
 
-  function getFavs() {
+  function getList(key) {
     try {
-      const list = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
       return Array.isArray(list) ? list : [];
     } catch (err) {
       return [];
     }
+  }
+
+  function getFavs() {
+    return getList(FAV_KEY);
+  }
+
+  function getHistory() {
+    return getList(HISTORY_KEY);
   }
 
   function statusClass(status) {
@@ -53,7 +63,6 @@
 
   function renderOrders() {
     const box = document.getElementById('ly-order-list');
-    const recent = document.getElementById('ly-recent-orders');
     const summary = document.getElementById('ly-order-summary');
     const list = currentStatus ? orders.filter((item) => item.status === currentStatus) : orders;
 
@@ -63,10 +72,53 @@
         ? list.map(orderCard).join('')
         : window.lyEmpty('暂无相关订单', '去挑选喜欢的商品吧');
     }
-    if (recent) {
-      recent.innerHTML = orders.length
-        ? orders.slice(0, 3).map(orderCard).join('')
-        : window.lyEmpty('还没有订单', '去首页逛逛，发现更多好物');
+  }
+
+  function thumbsHtml(list) {
+    return list
+      .slice(0, 2)
+      .map(
+        (item) => `
+        <a class="mytb-thumb" href="/detail.html?id=${item.id}" title="${window.lyEscape(item.title || '')}">
+          <img src="${window.lyEscape(item.cover)}" alt="${window.lyEscape(item.title || '商品')}">
+          <b>¥${window.lyMoney(item.price)}</b>
+        </a>`
+      )
+      .join('');
+  }
+
+  function renderOverview() {
+    // 订单状态数量
+    document.querySelectorAll('[data-order-count]').forEach((el) => {
+      const status = el.dataset.orderCount;
+      el.textContent = orders.filter((order) => order.status === status).length;
+    });
+
+    // 收藏卡片
+    const favs = getFavs();
+    const favBox = document.getElementById('mytb-fav-thumbs');
+    const favCount = document.getElementById('mytb-fav-count');
+    if (favBox) {
+      favBox.innerHTML = favs.length ? thumbsHtml(favs) : '<span class="mytb-mini-empty">暂无收藏</span>';
+    }
+    if (favCount) favCount.textContent = favs.length;
+
+    // 足迹卡片
+    const history = getHistory();
+    const historyBox = document.getElementById('mytb-history-thumbs');
+    if (historyBox) {
+      historyBox.innerHTML = history.length ? thumbsHtml(history) : '<span class="mytb-mini-empty">暂无浏览</span>';
+    }
+
+    // 购物车卡片
+    const cart = window.lyGetCart();
+    const cartBox = document.getElementById('mytb-cart-body');
+    if (cartBox && cart.length) {
+      const count = cart.reduce((sum, item) => sum + Number(item.quantity || 0), 0);
+      cartBox.innerHTML = `
+        <div class="mytb-cart-thumbs">${thumbsHtml(cart)}</div>
+        <p>已加入 ${count} 件商品</p>
+        <a class="ly-btn ly-btn--ghost ly-btn--sm" href="/cart.html">去购物车</a>`;
     }
   }
 
@@ -99,13 +151,27 @@
 
   function showPanel(name) {
     const target = ['overview', 'orders', 'favorites', 'settings'].includes(name) ? name : 'overview';
+    const overview = document.getElementById('ly-overview');
+    if (overview) overview.hidden = target !== 'overview';
     document.querySelectorAll('[data-panel-block]').forEach((block) => {
       block.hidden = block.dataset.panelBlock !== target;
     });
     document.querySelectorAll('#ly-profile-menu [data-panel]').forEach((link) => {
-      link.classList.toggle('is-active', link.dataset.panel === target);
+      link.classList.remove('is-active');
     });
+    document.querySelectorAll('.mytb-menu__parent').forEach((parent) => {
+      parent.classList.remove('is-active');
+    });
+    if (target === 'orders') {
+      const orderParent = document.querySelector('.mytb-menu__group .mytb-menu__parent');
+      if (orderParent) orderParent.classList.add('is-active');
+    } else {
+      const direct = document.querySelector('#ly-profile-menu > a[data-panel="' + target + '"]');
+      if (direct) direct.classList.add('is-active');
+    }
     if (target === 'favorites') renderFavorites();
+    if (target === 'orders') renderOrders();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function bindSettings(user) {
@@ -139,8 +205,8 @@
         const updated = await window.lyPut('/api/user/info', { nickname, phone, email });
         window.lySetAuth(null, updated);
         window.lyUpdateAuthUI();
-        document.getElementById('ly-profile-name').textContent = updated.nickname;
-        document.getElementById('ly-banner-name').textContent = updated.nickname;
+        const nameEl = document.getElementById('ly-profile-name');
+        if (nameEl) nameEl.textContent = updated.nickname;
         window.lyToast('资料已更新', 'success');
       } catch (err) {
         window.lyToast(err.message, 'error');
@@ -151,14 +217,47 @@
     });
   }
 
+  async function loadRecommend() {
+    const strip = document.getElementById('mytb-strip');
+    const guess = document.getElementById('ly-guess-grid');
+    if (guess) guess.innerHTML = window.lySkeleton(8);
+    try {
+      const [guessList, recommend] = await Promise.all([
+        window.lyGet('/api/goods/list?page=1&size=8&sort=sales'),
+        window.lyGet('/api/goods/recommend?limit=8'),
+      ]);
+
+      if (guess) {
+        guess.innerHTML = guessList.list.length
+          ? guessList.list.map((item, index) => window.lyRenderGoodsCard(item, index)).join('')
+          : window.lyEmpty('暂无推荐商品');
+      }
+
+      const stripList = (recommend && recommend.length ? recommend : guessList.list).slice(0, 8);
+      if (strip) {
+        strip.innerHTML = stripList
+          .map(
+            (item) => `
+            <a class="mytb-strip__card" href="/detail.html?id=${item.id}">
+              <img src="${window.lyEscape(item.cover)}" alt="${window.lyEscape(item.title)}" loading="lazy">
+              <p class="mytb-strip__price"><small>¥</small>${window.lyMoney(item.price)}</p>
+              <span class="mytb-strip__label">直接下单享优惠</span>
+            </a>`
+          )
+          .join('');
+      }
+    } catch (err) {
+      if (guess) guess.innerHTML = window.lyEmpty('推荐加载失败', err.message);
+      window.lyToast(err.message, 'error');
+    }
+  }
+
   async function init() {
     const cached = window.lyRequireLogin();
     if (!cached) return;
 
     const nameEl = document.getElementById('ly-profile-name');
     if (nameEl) nameEl.textContent = cached.nickname || cached.username;
-    const bannerName = document.getElementById('ly-banner-name');
-    if (bannerName) bannerName.textContent = cached.nickname || cached.username;
     const usernameEl = document.getElementById('ly-profile-username');
     if (usernameEl) usernameEl.textContent = '@' + cached.username;
 
@@ -170,27 +269,26 @@
       const user = info.user;
       orders = orderList;
 
-      document.getElementById('ly-profile-name').textContent = user.nickname || user.username;
-      document.getElementById('ly-banner-name').textContent = user.nickname || user.username;
-      document.getElementById('ly-profile-username').textContent = '@' + user.username;
+      if (nameEl) nameEl.textContent = user.nickname || user.username;
+      if (usernameEl) usernameEl.textContent = '@' + user.username;
       const avatar = document.getElementById('ly-profile-avatar');
       if (avatar && user.avatar) avatar.src = user.avatar;
-
-      document.getElementById('ly-stat-orders').innerHTML = info.stats.orderCount + ' <small>笔</small>';
-      document.getElementById('ly-stat-comments').innerHTML = info.stats.commentCount + ' <small>条</small>';
-      document.getElementById('ly-stat-points').innerHTML = (860 + info.stats.orderCount * 20) + ' <small>分</small>';
 
       window.lySetAuth(window.lyGetToken(), user);
       renderOrders();
       renderFavorites();
+      renderOverview();
       bindSettings(user);
     } catch (err) {
       window.lyToast(err.message, 'error');
     }
 
-    document.querySelectorAll('#ly-profile-menu [data-panel], [data-jump]').forEach((link) => {
+    loadRecommend();
+
+    // 左侧菜单 / 顶部入口
+    document.querySelectorAll('#ly-profile-menu [data-panel], .mytb-topbar [data-panel]').forEach((link) => {
       link.addEventListener('click', (event) => {
-        const name = link.dataset.panel || link.dataset.jump;
+        const name = link.dataset.panel;
         if (!name) return;
         event.preventDefault();
         location.hash = name;
@@ -201,6 +299,42 @@
     window.addEventListener('hashchange', () => showPanel(location.hash.replace('#', '')));
     showPanel((location.hash || '#overview').replace('#', ''));
 
+    // 可展开菜单
+    document.querySelectorAll('.mytb-menu__parent').forEach((parent) => {
+      parent.addEventListener('click', () => {
+        const group = parent.closest('.mytb-menu__group');
+        if (group) group.classList.toggle('is-open');
+      });
+    });
+
+    // 未开放功能提示
+    document.querySelectorAll('[data-soon]').forEach((el) => {
+      el.addEventListener('click', (event) => {
+        event.preventDefault();
+        window.lyToast((el.dataset.soon || '该功能') + '暂未开放，演示站点仅展示布局');
+      });
+    });
+
+    // 订单状态入口
+    document.querySelectorAll('[data-status-jump]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const status = link.dataset.statusJump;
+        if (!ORDER_STATUS.includes(status)) return;
+        event.preventDefault();
+        currentStatus = status;
+        const tabs = document.getElementById('ly-order-tabs');
+        if (tabs) {
+          tabs.querySelectorAll('button').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.status === status);
+          });
+        }
+        renderOrders();
+        location.hash = 'orders';
+        showPanel('orders');
+      });
+    });
+
+    // 订单筛选
     const tabs = document.getElementById('ly-order-tabs');
     if (tabs) {
       tabs.addEventListener('click', (event) => {
@@ -213,6 +347,7 @@
       });
     }
 
+    // 模拟支付
     document.addEventListener('click', async (event) => {
       const btn = event.target.closest('[data-pay]');
       if (!btn) return;
@@ -223,6 +358,7 @@
         window.lyToast('支付成功（模拟）', 'success');
         orders = await window.lyGet('/api/order/list');
         renderOrders();
+        renderOverview();
       } catch (err) {
         window.lyToast(err.message, 'error');
         btn.disabled = false;
@@ -230,6 +366,7 @@
       }
     });
 
+    // 清空收藏
     const clearFavs = document.getElementById('ly-clear-favs');
     if (clearFavs) {
       clearFavs.addEventListener('click', () => {
@@ -237,10 +374,21 @@
         if (!confirm('确定清空收藏夹吗？')) return;
         localStorage.removeItem(FAV_KEY);
         renderFavorites();
+        renderOverview();
         window.lyToast('收藏夹已清空');
+      });
+    }
+
+    // 常买常逛右箭头
+    const stripNext = document.querySelector('[data-strip-next]');
+    const stripBox = document.getElementById('mytb-strip');
+    if (stripNext && stripBox) {
+      stripNext.addEventListener('click', () => {
+        stripBox.scrollBy({ left: 340, behavior: 'smooth' });
       });
     }
   }
 
   document.addEventListener('DOMContentLoaded', init);
 })();
+

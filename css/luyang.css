@@ -4556,3 +4556,868 @@ textarea::placeholder {
 .ly-auth-brand__points {
   max-width: 320px;
 }
+
+/* ============================================================
+   18. 我的淘宝（profile.html）——对齐真实淘宝“我的淘宝”布局
+   ============================================================ */
+.ly-mytb-page {
+  background: #f4f4f4;
+}
+
+.mytb-header {
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.mytb-topbar {
+  height: 32px;
+  color: #999;
+  background: #f6f6f6;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 12px;
+}
+
+.mytb-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.mytb-topbar__left,
+.mytb-topbar__right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.mytb-topbar__left > * {
+  margin-right: 14px;
+}
+
+.mytb-topbar__right a {
+  padding: 0 9px;
+  color: #999;
+}
+
+.mytb-topbar__right a:hover,
+.mytb-topbar__right a.is-active {
+  color: #ff4400;
+}
+
+.mytb-topbar__right b {
+  display: inline-block;
+  min-width: 15px;
+  height: 15px;
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 8px;
+  color: #fff;
+  background: #ff4400;
+  font-size: 10px;
+  line-height: 15px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.mytb-topbar__right b.is-empty {
+  display: none;
+}
+
+.mytb-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #666;
+}
+
+.mytb-account b {
+  font-weight: 500;
+}
+
+.mytb-headmain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 92px;
+}
+
+.mytb-logo {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mytb-logo:hover {
+  color: inherit;
+}
+
+.mytb-logo span {
+  color: #ff4400;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.mytb-logo em {
+  color: #333;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mytb-search {
+  position: relative;
+  display: flex;
+  width: 620px;
+  height: 42px;
+  border: 2px solid #ff4400;
+  border-radius: 8px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.mytb-search input {
+  flex: 1;
+  height: 100%;
+  padding: 0 46px 0 16px;
+  border: 0;
+  font-size: 14px;
+}
+
+.mytb-search button {
+  width: 92px;
+  height: 100%;
+  color: #fff;
+  background: linear-gradient(135deg, #ff5c1a, #ff3000);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mytb-camera {
+  position: absolute;
+  top: 50%;
+  right: 108px;
+  width: 18px;
+  height: 14px;
+  border: 1.5px solid #aaa;
+  border-radius: 3px;
+  transform: translateY(-50%);
+}
+
+.mytb-camera::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #aaa;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.mytb-camera::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 7px;
+  height: 3px;
+  border: 1.5px solid #aaa;
+  border-bottom: 0;
+  border-radius: 2px 2px 0 0;
+}
+
+.mytb-main {
+  padding: 16px 0 0;
+}
+
+.mytb-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* ---------- 左侧菜单 ---------- */
+.mytb-side {
+  padding: 12px 0 10px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mytb-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.mytb-menu > a,
+.mytb-menu__parent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 42px;
+  padding: 0 20px;
+  color: #333;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mytb-menu > a:hover,
+.mytb-menu__parent:hover {
+  color: #ff4400;
+  background: #fff8f4;
+}
+
+.mytb-menu > a.is-active {
+  color: #ff4400;
+  background: #fff2ea;
+  font-weight: 700;
+}
+
+.mytb-menu__parent .ly-caret {
+  color: #bbb;
+  transition: transform 0.2s ease;
+}
+
+.mytb-menu__group.is-open .mytb-menu__parent .ly-caret {
+  transform: rotate(180deg);
+}
+
+.mytb-menu__sub {
+  display: none;
+  padding: 2px 0 6px;
+}
+
+.mytb-menu__group.is-open .mytb-menu__sub {
+  display: block;
+}
+
+.mytb-menu__sub a {
+  display: block;
+  height: 34px;
+  padding: 0 20px 0 36px;
+  color: #777;
+  font-size: 13px;
+  line-height: 34px;
+}
+
+.mytb-menu__sub a:hover {
+  color: #ff4400;
+  background: #fff8f4;
+}
+
+.mytb-menu > a[data-soon] {
+  color: #555;
+}
+
+.mytb-side__foot {
+  margin: 12px 20px 0;
+  padding-top: 12px;
+  border-top: 1px dashed #f0f0f0;
+  color: #bbb;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* ---------- 概览 ---------- */
+.mytb-content {
+  min-width: 0;
+}
+
+.mytb-profile-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 150px;
+  padding: 22px 24px;
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.9), transparent 42%),
+    linear-gradient(100deg, #fff2e9, #fff9f5 60%, #fff3ed);
+}
+
+.mytb-profile-card__user {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mytb-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 94px;
+  height: 94px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb066, #ff6a00);
+  box-shadow: 0 8px 18px rgba(255, 106, 0, 0.16);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mytb-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mytb-userinfo {
+  min-width: 0;
+}
+
+.mytb-username {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  color: #333;
+}
+
+.mytb-username span {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.mytb-username small {
+  color: #9f8d82;
+  font-size: 12px;
+}
+
+.mytb-username a {
+  margin-left: 8px;
+  padding-bottom: 1px;
+  border-bottom: 1px dashed #c8b4a8;
+  color: #8c7a6f;
+  font-size: 12px;
+}
+
+.mytb-username a:hover {
+  color: #ff4400;
+  border-color: #ff4400;
+}
+
+.mytb-coin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: #8a5a3b;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(86, 48, 20, 0.05);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mytb-coin b {
+  color: #ff4400;
+  font-weight: 700;
+}
+
+.mytb-wallet {
+  width: 440px;
+  padding: 13px 16px;
+  border: 1px solid #ffe4d6;
+  border-radius: 10px;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.mytb-wallet__stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.mytb-wallet__stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #999;
+  font-size: 12px;
+}
+
+.mytb-wallet__stats b {
+  color: #ff4400;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mytb-wallet__stats i {
+  color: #999;
+  font-style: normal;
+  font-size: 11px;
+}
+
+.mytb-coupon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 11px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fff3ee;
+}
+
+.mytb-coupon__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  color: #fff;
+  background: #ff4400;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.mytb-coupon div {
+  flex: 1;
+  min-width: 0;
+}
+
+.mytb-coupon b {
+  display: block;
+  color: #333;
+  font-size: 12px;
+}
+
+.mytb-coupon p {
+  overflow: hidden;
+  color: #a78b7e;
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mytb-coupon em {
+  padding: 5px 11px;
+  border-radius: 5px;
+  color: #fff;
+  background: #ff4400;
+  font-size: 11px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* ---------- 四张概览卡 ---------- */
+.mytb-dashboard {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 0.95fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mytb-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 188px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.mytb-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mytb-card__head h3 {
+  color: #333;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mytb-card__head a {
+  color: #bbb;
+  font-size: 14px;
+}
+
+.mytb-card__head a:hover {
+  color: #ff4400;
+}
+
+.mytb-orders-card .mytb-card__head a {
+  color: #999;
+  font-size: 12px;
+}
+
+.mytb-order-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.mytb-order-stats a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.mytb-order-stats b {
+  color: #333;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.mytb-order-stats span {
+  color: #888;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mytb-order-stats a:hover b,
+.mytb-order-stats a:hover span {
+  color: #ff4400;
+}
+
+.mytb-logistics {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px dashed #f2f2f2;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
+.mytb-mini-thumbs {
+  display: flex;
+  gap: 7px;
+  min-height: 92px;
+  margin-top: 14px;
+}
+
+.mytb-thumb {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 96px;
+}
+
+.mytb-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #fafafa;
+}
+
+.mytb-thumb b {
+  display: block;
+  margin-top: 4px;
+  color: #ff4400;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mytb-mini-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 92px;
+  border-radius: 7px;
+  color: #bbb;
+  background: #fafafa;
+  font-size: 12px;
+}
+
+.mytb-mini-foot {
+  margin-top: auto;
+  padding-top: 9px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.mytb-cart-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.mytb-cart-empty__icon {
+  color: #e2e2e2;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.mytb-cart-body .ly-btn {
+  height: 28px;
+  padding: 0 16px;
+  font-size: 11px;
+}
+
+.mytb-cart-thumbs {
+  display: flex;
+  gap: 7px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.mytb-cart-thumbs .mytb-thumb {
+  max-width: none;
+}
+
+.mytb-cart-body p {
+  color: #999;
+}
+
+/* ---------- 常买常逛 / 猜你喜欢 ---------- */
+.mytb-section {
+  margin-top: 14px;
+  padding: 18px 20px 20px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.mytb-section__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.mytb-section__head h3 {
+  color: #333;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mytb-section__tips {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #bbb;
+  font-size: 11px;
+}
+
+.mytb-section__tips button {
+  color: #bbb;
+  font-size: 11px;
+}
+
+.mytb-section__tips button:hover {
+  color: #ff4400;
+}
+
+.mytb-section__sub {
+  color: #aaa;
+  font-size: 12px;
+}
+
+.mytb-strip-wrap {
+  position: relative;
+}
+
+.mytb-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.mytb-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.mytb-strip__card {
+  flex: 0 0 156px;
+  min-width: 0;
+}
+
+.mytb-strip__card img {
+  width: 156px;
+  height: 156px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #fafafa;
+  transition: transform 0.3s ease;
+}
+
+.mytb-strip__card:hover img {
+  transform: translateY(-3px);
+}
+
+.mytb-strip__price {
+  margin-top: 7px;
+  color: #ff4400;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mytb-strip__price small {
+  margin-left: 2px;
+  color: #ff8a5c;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.mytb-strip__label {
+  display: block;
+  margin-top: 2px;
+  color: #ff7a45;
+  font-size: 11px;
+}
+
+.mytb-strip__arrow {
+  position: absolute;
+  top: 45%;
+  right: -10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  color: #666;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-size: 20px;
+  transform: translateY(-50%);
+}
+
+.mytb-strip__arrow:hover {
+  color: #ff4400;
+  border-color: #ffb49c;
+}
+
+#ly-guess-grid {
+  margin-top: 2px;
+}
+
+#ly-guess-grid .ly-card {
+  border: 1px solid #f5f5f5;
+}
+
+/* ---------- 子面板 ---------- */
+.mytb-panel {
+  min-height: 560px;
+  padding: 24px 26px 30px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mytb-panel__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #f3f3f3;
+}
+
+.mytb-panel__head h2 {
+  color: #222;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.mytb-panel__head p {
+  margin-top: 4px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.mytb-textbtn {
+  color: #bbb;
+  font-size: 12px;
+}
+
+.mytb-textbtn:hover {
+  color: #ff4400;
+}
+
+.mytb-footer {
+  margin-top: 30px;
+  padding: 20px 0 24px;
+  border-top: 1px solid #eee;
+  color: #aaa;
+  background: #fff;
+  font-size: 11px;
+  text-align: center;
+}
+
+.mytb-footer span {
+  margin: 0 8px;
+  color: #ddd;
+}
+
+/* 右侧图标栏去掉文字，贴近淘宝悬浮工具条 */
+.ly-mytb-page .ly-floatnav {
+  top: 50%;
+}
+
+.ly-mytb-page .ly-floatnav a {
+  width: 44px;
+  height: 44px;
+  gap: 0;
+  border-radius: 8px;
+}
+
+.ly-mytb-page .ly-floatnav a span {
+  display: none;
+}
+
+.ly-mytb-page .ly-floatnav a .iconfont {
+  font-size: 19px;
+}
+
+/* 购物车卡片缩略图 */
+.mytb-cart-thumbs .mytb-thumb {
+  max-width: 64px;
+}
+
+.mytb-cart-thumbs .mytb-thumb img {
+  border-radius: 6px;
+}
+
+.mytb-cart-thumbs .mytb-thumb b {
+  font-size: 10px;
+}
+
+.mytb-cart-body .ly-btn {
+  margin-top: 2px;
+}
+
+/* 我的淘宝：激活项只标记主菜单，避免多个子项同时高亮 */
+.mytb-menu__parent.is-active {
+  color: #ff4400;
+  background: #fff2ea;
+  font-weight: 700;
+}
+
+/* 订单卡略加宽，贴近真实淘宝比例 */
+.mytb-dashboard {
+  grid-template-columns: 2.2fr 1fr 1fr 0.95fr;
+}
+
+.mytb-card {
+  min-height: 200px;
+}
+
+#ly-fav-grid .ly-card {
+  border: 1px solid #f4f4f4;
+}
