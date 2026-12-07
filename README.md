@@ -270,8 +270,8 @@ ly_user 1 ─── n ly_comment n ─── 1 ly_goods
 
 ## 十三、Git 与发布
 
-- Gitee：<https://gitee.com/luyange/021ly-gaowang-3.git>
-- GitHub：<https://github.com/whky19/021ly-gaowang-3.git>
+- Gitee（已推送）：<https://gitee.com/luyange/021ly-gaowang-3.git>
+- GitHub（已推送）：<https://github.com/whky19/021ly-gaowang-3.git>
 - 提交规范：Conventional Commits（`feat:` / `fix:` / `docs:` / `chore:`），按功能分多次提交。
 
 ## 十四、参考与致谢
@@ -283,6 +283,7 @@ ly_user 1 ─── n ly_comment n ─── 1 ly_goods
 - iconfont：<https://www.iconfont.cn>
 
 > 本站为《高级网页设计 I》课程作业演示站点，与淘宝官方无关。
+
 
 
 
