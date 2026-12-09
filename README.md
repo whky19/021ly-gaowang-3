@@ -257,13 +257,13 @@ ly_user 1 ─── n ly_comment n ─── 1 ly_goods
 
 | 成果物 | 文件 | 说明 |
 | --- | --- | --- |
-| 源码 | 根目录 + dmin/ + ackend/ | 前台 11 页、后台 6 页、Express + SQLite |
-| 项目说明 | README.md、gents.md | 概况、架构、运行步骤、项目规则 |
+| 源码 | 根目录 + admin/ + backend/ | 前台 11 页、后台 6 页、Express + SQLite |
+| 项目说明 | README.md、agents.md | 概况、架构、运行步骤、项目规则 |
 | 提示词记录 | 24001010221-luyang-prompt.md | 14 条，含时间、模型、提示词、产出与修改 |
 | 接口文档 | 24001010221-luyang-interface.md | 36 个接口的路径、参数与响应示例 |
 | 数据库文档 | 24001010221-luyang-database.md | 5 张表、字段、关系、测试数据、重建步骤 |
 | 数据库导出 | 24001010221-luyang.sql | 建表 + 测试数据，可直接重建 |
-| 项目报告 | 24001010221-luyang-report.docx / .pdf | 22 页，含页面截图、测试、评分自查 |
+| 项目报告 | 24001010221-luyang-report.docx / .pdf | 17 页，按学校报告模板撰写，含页面截图、测试、发布链接与总结 |
 | 运行截图 | images/screenshots/ | 23 张，含各页面、我的淘宝子面板与提示词截图 |
 | 参考截图 | images/reference/ | 3 张淘宝首页参考 |
 | 演示视频 | 待本人录制 | MP4，1—3 分钟，本人出镜或语音 |
@@ -283,6 +283,7 @@ ly_user 1 ─── n ly_comment n ─── 1 ly_goods
 - iconfont：<https://www.iconfont.cn>
 
 > 本站为《高级网页设计 I》课程作业演示站点，与淘宝官方无关。
+
 
 
 
